@@ -1,69 +1,33 @@
-# React + TypeScript + Vite
+✅ Setup & Run Instructions
+1. Clone the Repository:
+   git clone https://github.com/your-username/weather-polygon-map.git
+   cd weather-polygon-map
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+2. Install Dependencies:
+   npm install
 
-Currently, two official plugins are available:
+3. Start the Development Server:
+   npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Expanding the ESLint configuration
+📦 Summary of Libraries Used
+Library	          Purpose
+React	            Core framework for UI
+Leaflet	          Interactive maps
+leaflet-draw	    Drawing tools for Leaflet (polygons)
+Tailwind CSS	    Styling with utility-first classes
+Open-Meteo API	  Weather data source
+TypeScript	      Type safety and better development flow
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+🛠️ Design / Development Remarks
+1. Polygon Drawing: The map uses Leaflet + Leaflet-Draw to allow users to draw polygons.
+2. Weather API: On polygon draw, the app automatically fetches weather info (like temperature) from the Open-Meteo API using the center coordinates of the polygon.
+3. Responsive Design: Built with Tailwind CSS for a responsive, clean layout.
+4. Custom Sidebar: A sidebar displays the weather information dynamically based on the polygon selected.
+5. Zoom Controls: Zoom buttons are styled to be larger for better UX.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+  
+<img width="1920" height="1080" alt="Screenshot (229)" src="https://github.com/user-attachments/assets/5cd03e12-3ae0-4578-a493-66c6e43b9d38" />
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+<img width="1920" height="1080" alt="Screenshot (230)" src="https://github.com/user-attachments/assets/d92a1d08-7d34-40fb-950d-560e4d890ad3" />
